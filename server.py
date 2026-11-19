@@ -11,11 +11,9 @@ NEWS_API_URL = "https://hn.algolia.com/api/v1/search_by_date"
 
 DEFAULT_QUERY = "artificial intelligence OR LLM OR AI agents"
 
-
 @app.route("/")
 def home():
     return render_template("index.html")
-
 
 @app.route("/api/news")
 def get_news():
@@ -42,8 +40,17 @@ def get_news():
         payload = response.json()
 
         articles = []
+        seen_ids = set()
 
         for story in payload.get("hits", []):
+            story_id = story.get("objectID")
+
+            # Skip duplicate articles
+            if not story_id or story_id in seen_ids:
+                continue
+
+            seen_ids.add(story_id)
+            
             title = story.get("title") or story.get("story_title")
             url = story.get("url") or story.get("story_url")
 
