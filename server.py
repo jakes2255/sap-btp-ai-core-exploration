@@ -2,6 +2,10 @@
 import os
 from datetime import datetime, timezone
 
+import truststore
+
+truststore.inject_into_ssl()
+
 import requests
 from flask import Flask, jsonify, render_template, request
 
